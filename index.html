@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Year-End Calendar</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="A mobile-first social media content calendar website for a real estate agent, covering December 2026 to January 2027. Visitors swipe through carousel posts and story sequences, tap View caption to open each post's caption in a pop-up, and mark each post approved or needing revision with a comment. Minimalist off-white and sage design with serif headings, like a client-facing content plan or editorial calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F3EE,#191a18);--card:light-dark(#FFFFFF,#22241f);--ink:light-dark(#222222,#eeebe5);--soft:light-dark(#6b6b66,#b5b1a8);--sage:#9AA894;--sage-ink:light-dark(#5f6f59,#b9c6b3);--line:light-dark(#e4ded5,#34362f);--serif:'Playfair Display',Georgia,serif;--sans:'Poppins',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:56px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:var(--serif);font-size:18px;white-space:nowrap;margin-right:auto;flex:none}
+.nav a{flex:none}
+@media(max-width:600px){.brand{display:none}}
+.nav a{color:var(--soft);text-decoration:none;font-size:14px;white-space:nowrap;padding:8px 0}
+.nav a:hover{color:var(--ink)}
+</style>
+<nav class="nav"><div class="wrap">
+  <span class="brand">Year-End Calendar</span>
+  <a href="#additional">Additional</a>
+  <a href="#week1">Week 1</a>
+  <a href="#linkedin">Week 1 LinkedIn</a>
+  <a href="#week2">Week 2</a>
+  <a href="#linkedin2">Week 2 LinkedIn</a>
+</div></nav>
+
+<style>
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.kicker{color:var(--sage-ink);font-size:14px;margin:0 0 14px}
+.hero h1{font-size:clamp(44px,11vw,84px);letter-spacing:-.01em}
+.rule{width:64px;height:2px;background:var(--sage);margin:22px 0 18px}
+.dates{color:var(--soft);margin:0;max-width:34ch}
+.tally{margin:18px 0 0;font-size:14px;color:var(--soft);max-width:40ch}.tally b{color:var(--ink);font-weight:500}
+.fan{position:relative;height:min(78vw,400px);max-width:460px;width:100%;margin:0 auto}
+.fan img{position:absolute;width:52%;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.14);top:6%}
+.fan img:nth-child(1){left:0;transform:rotate(-6deg)}
+.fan img:nth-child(2){left:24%;top:0;z-index:2}
+.fan img:nth-child(3){right:0;transform:rotate(6deg)}
+@media(min-width:860px){.hero{padding:72px 0 56px}.hero .wrap{grid-template-columns:1.1fr 1fr}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <p class="kicker">Social media content plan</p>
+    <h1>The Year-End Calendar</h1>
+    <div class="rule"></div>
+    <p class="dates">Dec 17, 2026 – Jan 9, 2027 · Real estate social media for Monica D. Anderson, Keller Williams Top of the Rockies</p>
+    <p class="tally" id="tally">Tap <b>Approved</b> and it goes straight to Nicho. For <b>Needs revision</b>, write what to change and tap <b>Send to Nicho</b>.</p>
+    <button class="toggle" id="hidepast" aria-pressed="false">Hide past posts</button>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="img/holiday-1.webp" alt="" width="800" height="1000" fetchpriority="high">
+    <img src="img/bucket-1.webp" alt="" width="800" height="1000" fetchpriority="high">
+    <img src="img/nye-1.webp" alt="" width="800" height="1000">
+  </div>
+</div></header>
+
+<style>
+.sec{padding:40px 0 24px;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(32px,7vw,46px)}
+.sec-head p{margin:0;color:var(--sage-ink)}
+.grid{display:grid;gap:28px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.05);transition:transform .25s ease;opacity:0;translate:0 14px}
+.card.in{opacity:1;translate:0 0;transition:transform .25s ease,opacity .35s ease,translate .35s ease}
+@media(hover:hover){.card:hover{transform:translateY(-4px)}.card:hover .slide img{transform:scale(1.03)}}
+.media{position:relative;background:var(--line)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow:hidden;aspect-ratio:4/5}
+.story .slide{aspect-ratio:9/16}
+.sq .slide{aspect-ratio:1/1}
+.reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}
+.slide img{height:100%;object-fit:cover;transition:transform .5s ease}
+.count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:20px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:transform .2s,background .2s}
+.dots i.on{background:#fff;transform:scale(1.35)}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#222;font-size:18px;display:none;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:opacity .2s}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+.arrow:disabled{opacity:0;pointer-events:none}
+@media(hover:hover) and (pointer:fine){.arrow{display:grid;opacity:0}.media:hover .arrow:not(:disabled){opacity:1}}
+.ph{aspect-ratio:4/5;display:grid;place-content:center;gap:10px;text-align:center;padding:24px;background:var(--sage);color:#fff}
+.ph b{font:400 26px/1.15 var(--serif)}
+.ph small{opacity:.85;font-size:13px}
+.story .ph{aspect-ratio:9/16}
+.body{padding:18px 18px 20px}
+.day{font-size:14px;font-weight:500;padding-bottom:10px;border-bottom:2px solid var(--sage);margin:0 0 12px}
+.tag{display:inline-block;background:var(--sage);color:#fff;font-size:12px;letter-spacing:.02em;padding:4px 10px;border-radius:4px;margin-bottom:10px}
+.card h3{font-size:22px;line-height:1.2;margin-bottom:14px}
+.cap{border:0;background:none;padding:10px 0;color:var(--sage-ink);font-weight:500;font-size:15px;display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.cap.guide{display:flex;color:var(--ink)}
+.cap span{transition:transform .2s ease}
+.cap:hover span,.cap:focus-visible span{transform:translateX(4px)}
+.cap:focus-visible,.arrow:focus-visible{outline:2px solid var(--sage-ink);outline-offset:3px}
+.note{color:var(--soft);font-size:14px;margin:0}
+.card{position:relative}
+.badge{position:absolute;top:12px;left:12px;z-index:3;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;color:#fff;background:#5f6f59}
+.badge.no{background:#a4553f}
+.rev{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.rev-h{margin:0 0 10px;font-size:13px;color:var(--soft)}
+.rev-btns{display:flex;flex-wrap:wrap;gap:8px}
+.st{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:500;transition:background .15s,color .15s,border-color .15s}
+.st.ok[aria-pressed=true]{background:#5f6f59;border-color:#5f6f59;color:#fff}
+.st.no[aria-pressed=true]{background:#a4553f;border-color:#a4553f;color:#fff}
+@media(hover:hover){.st.ok:hover{border-color:#5f6f59}.st.no:hover{border-color:#a4553f}}
+.rev-l{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px}
+.rev textarea{width:100%;font:16px/1.45 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.rev textarea:focus-visible,.st:focus-visible,.save:focus-visible{outline:2px solid var(--sage-ink);outline-offset:2px}
+.rev-f{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.save{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;border:0;border-radius:8px;padding:8px 16px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px}
+.save:disabled,.st:disabled,.rev textarea:disabled{opacity:.5;cursor:default}
+.msg{font-size:13px;color:var(--soft)}
+</style>
+<main>
+  <section class="sec" id="additional"><div class="wrap">
+    <div class="sec-head"><h2>Additional content</h2><p>Dec 17 · Dec 23 · Dec 24</p></div>
+    <div class="grid" data-group="additional"></div>
+  </div></section>
+
+  <section class="sec" id="week1"><div class="wrap">
+    <div class="sec-head"><h2>Week 1</h2><p>Dec 28 – Jan 2 · Instagram &amp; Facebook</p></div>
+    <div class="grid" data-group="week1"></div>
+  </div></section>
+
+  <section class="sec" id="linkedin"><div class="wrap">
+    <div class="sec-head"><h2>Week 1 · LinkedIn</h2><p>Mon Dec 28 · Wed Dec 30 · Sun Jan 3</p></div>
+    <div class="grid" data-group="linkedin"></div>
+  </div></section>
+
+  <section class="sec" id="week2"><div class="wrap">
+    <div class="sec-head"><h2>Week 2</h2><p>Jan 4 – Jan 9 · Instagram &amp; Facebook</p></div>
+    <div class="grid" data-group="week2"></div>
+  </div></section>
+
+  <section class="sec" id="linkedin2"><div class="wrap">
+    <div class="sec-head"><h2>Week 2 · LinkedIn</h2><p>Tue Jan 5 · Thu Jan 7 · Sat Jan 9</p></div>
+    <div class="grid" data-group="linkedin2"></div>
+  </div></section>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--soft);font-size:14px}
+.foot b{display:block;font:400 22px var(--serif);color:var(--ink);margin-bottom:4px}
+</style>
+<footer class="foot"><div class="wrap">
+  <b>Monica D. Anderson</b>
+  Keller Williams Top of the Rockies · Winter Park, Colorado · Content subject to client approval
+</div></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,20,18,.6);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+.modal.open{opacity:1;visibility:visible;transition:opacity .2s ease}
+.box{background:var(--card);border-radius:16px;width:100%;max-width:640px;max-height:min(86vh,860px);display:flex;flex-direction:column;transform:scale(.96);transition:transform .2s ease;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal.open .box{transform:scale(1)}
+.box header{padding:22px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.box .lbl{font-size:12px;color:var(--sage-ink);letter-spacing:.04em;margin:0 40px 6px 0}
+.box h2{font-size:clamp(24px,5vw,32px);margin-right:36px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1}
+.x:hover{background:var(--line)}
+.content{padding:18px 22px;overflow-y:auto;overscroll-behavior:contain}
+.content p{margin:0 0 14px}
+.content h4{font:500 16px var(--sans);margin:22px 0 8px}
+.content ul,.content ol{margin:0 0 14px;padding-left:22px}
+.content li{margin-bottom:4px}
+.content .k{font:500 12px var(--sans);letter-spacing:.06em;color:var(--sage-ink);margin:22px 0 8px}
+.content .tags{color:var(--sage-ink)}
+.content .src{font-size:13px;color:var(--soft)}
+.box footer{padding:14px 22px 18px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:12px 18px;min-height:44px;background:var(--sage);color:#fff;font-weight:500;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.modal{padding:0;place-items:end stretch}.box{max-width:none;max-height:90vh;border-radius:16px 16px 0 0;transform:translateY(24px)}.modal.open .box{transform:none}}
+</style>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:0}
+.bar p{margin:0;font-size:14px;color:var(--soft)}.bar b{color:var(--ink);font-weight:500}
+.bar .btn{white-space:nowrap;flex:none;padding:10px 14px}
+.bar p{flex:1 1 auto;font-size:13px}
+body{padding-bottom:84px}
+.pastflag{display:inline-block;font-size:11px;font-weight:500;color:#8a5a2b;background:light-dark(#f6ead9,#3a2e20);padding:2px 8px;border-radius:10px;vertical-align:middle}
+.card.past .media{opacity:.6}
+body.hide-past .card.past{display:none}
+.toggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 14px;font-size:13px;min-height:40px;margin-top:14px}
+.sum{white-space:pre-wrap;font:14px/1.5 var(--sans);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:40vh;overflow:auto}
+</style>
+<div class="bar" role="region" aria-label="Review progress"><div class="wrap"><p id="bar-t"></p><button class="btn" id="send">Send my review</button></div></div>
+<div class="sent" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-h" hidden><div class="sbox">
+  <p class="sic" aria-hidden="true">✓</p><h2 id="sent-h">Review sent</h2><p id="sent-t"></p>
+  <p class="snote">Nicho has your review. You can keep going.</p>
+  <button class="btn" id="sent-x">Back to calendar</button></div></div>
+<style>
+.sent{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.45)}
+.sent[hidden]{display:none}
+.sbox{background:var(--card);color:var(--ink);border-radius:14px;max-width:380px;width:100%;padding:28px 24px 22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sbox h2{font-size:30px;margin:4px 0 8px}
+.sic{margin:0 auto;width:52px;height:52px;border-radius:50%;background:#5f6f59;color:#fff;display:grid;place-items:center;font-size:26px}
+#sent-t{margin:0 0 10px}.snote{font-size:13px;color:var(--soft);margin:0 0 18px}
+.sbox .btn{width:100%}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
+  <div class="box">
+    <header>
+      <p class="lbl" id="m-lbl"></p>
+      <h2 id="m-title"></h2>
+      <button class="x" id="m-x" aria-label="Close">×</button>
+    </header>
+    <div class="content" id="m-body"></div>
+    <footer>
+      <button class="btn" id="m-copy">Copy caption</button>
+      <button class="btn ghost" id="m-close">Back to calendar</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+{
+const sig='Monica D. Anderson | Keller Williams Top of the Rockies';
+const P=t=>t.trim().split(/\n\s*\n/).map(p=>'<p>'+p.trim().replace(/\n/g,'<br>')+'</p>').join('');
+const imgs=(k,n)=>Array.from({length:n},(_,i)=>`img/${k}-${i+1}.webp`);
+
+var posts=[
+{id:'add-dec17',g:'additional',day:'Thu · Dec 17',fmt:'Carousel',title:"A local's guide on the holiday events",lbl:'ADDITIONAL CONTENT · DEC 17 · CAROUSEL',imgs:imgs('holiday',6),
+cap:P(`December up here is my favorite month, and not just because of the snow.
+
+The whole town turns into one big holiday party. Santa at the base. Drones over the slopes. Kids flying down Hideaway Park on borrowed sleds. And Christmas Eve, when the mountain lights up with torches, still gets me after all these years.
+
+I put the whole month in one place so you're not digging through five websites. Save it now. You'll want it on the 24th.
+
+Send this to whoever's driving up this month!
+
+${sig}`)},
+{id:'add-dec23',g:'additional',day:'Wed · Dec 23',fmt:'Reel',title:'Early Christmas Gift Idea: 32 Telemark',lbl:'ADDITIONAL CONTENT · DEC 23 · REEL',video:'vid/dec23-reel.mp4',poster:'img/dec23-poster.webp',
+cap:`<p>Christmas gift idea under $400K: a condo in Winter Park, Colorado.<br>For the one who's impossible to shop for. Who says "I don't need anything" every single year, then spends all of January talking about ski weekends.</p>
+<p>What's in the box:</p>
+<ul><li>One big bedroom for sleeping in after a powder day</li><li>Its own washer and dryer, because wet ski socks are nobody's idea of a gift</li><li>New windows for watching the snow come down</li><li>The Foundry a block away, for dinner, a movie and bowling</li></ul>
+<p>One size fits most. No assembly required. Wrapping it is your problem. 😅<br>Send this to your Santa and say nothing else. They'll get the hint. 🎄<br>Or message me GIFT and I'll send you the details.</p>`},
+{id:'add-dec24',g:'additional',day:'Thu · Dec 24',fmt:'Carousel',title:'steal my last-minute Christmas list',lbl:'ADDITIONAL CONTENT · DEC 24 · CAROUSEL',imgs:imgs('xmas',6),
+cap:P(`If your Christmas plan is "we'll figure it out when we get there," this one's for you.
+
+Winter Park makes last-minute easy. Santa's at the Gazebo on Christmas Eve, the tubing hill glows at night, and the Torchlight Parade at 5:30 is free. Need one more gift? Every shop on slide 3 is in Cooper Creek Square, so you can knock them all out in one walk and grab a coffee on the way.
+
+Send this to the person in your family who's still "figuring it out."
+
+Merry Christmas from up here!
+
+${sig}`)},
+{id:'w1-dec28',g:'week1',day:'Mon · Dec 28',fmt:'Carousel',title:'2026 Bucket List',lbl:'MON · DEC 28 · CAROUSEL · LOCAL GUIDE',imgs:imgs('bucket',6),
+cap:P(`Nobody elected me. Nobody had to. After 20-plus years in Winter Park, I'm taking the title of unofficial mayor for exactly one post.
+
+And as your unofficial mayor, I'm issuing orders. You've got two days left in 2026. Ride the Gondola up for free on New Year's Eve. Sled Hideaway Park like you're eight. Leave your dollar on the wall at Hernando's. Dance in headphones at the Silent Disco.
+
+Screenshot it, send it to whoever you're doing it with, and tell me how many you checked off. Comment MAYOR and I'll send you the links.
+
+Thank you for spending 2026 with me up here. See you in 2027.
+
+${sig}`)+'<p class="tags">#WinterParkColorado #GrandCountyColorado #FraserColorado</p>'},
+{id:'w1-dec29',g:'week1',day:'Tue · Dec 29',fmt:'Branding reel',title:'Support my local business in 2027',lbl:'TUE · DEC 29 · REEL · LISTING FEATURE',video:'vid/branding-reel.mp4',poster:'img/reel-poster.webp',
+cap:P(`You know exactly who this is. Send it to them.
+
+My 2027 marketing plan is basically you, your group chat, and that one friend who's been "just looking" at cabins since 2021.
+
+20+ years of helping people find their place up here, and so many of those conversations started with "my friend told me to call you." Still my favorite kind of call.
+
+So who's your person? Send this over, or send them my way. I'll take good care of them.`)+'<p class="k">STORIES</p><ul><li>Poll: "Who in your house is secretly looking at Winter Park cabins at 11pm?" Me / My spouse / Both, and we\'re not discussing it</li></ul>'},
+{id:'w1-dec30',g:'week1',day:'Wed · Dec 30',fmt:'Reel',title:'32 Telemark Drive Listing Voiceover',lbl:'WED · DEC 30 · COLLAB REEL · LOCAL SHAREABLE',ph:'Reel',
+cap:P(`Now Available in Grand County, Ep. 1. Here's what's waiting for you at 32 Telemark Drive #102 in downtown Winter Park.
+
+It's a ground-floor condo, tucked away and private, with a spacious living room to settle into. There's a full kitchen, a full bath, new windows and a stackable washer and dryer right in the unit. And the bedroom is oversized and private, a quiet place to land at the end of the day. 1 bed, 1 bath, 526 sq ft. $399,000, with low HOA dues of $475 a month.
+
+Could you see yourself here? Comment TELEMARK and I'll send you the floor plan.
+
+${sig}`)+'<p class="k">STORIES</p><ol><li>Coffee in hand, posted after leaving: "New post in an hour. Guess where?" (quiz)</li><li>Reshare the reel</li><li>Monica\'s take: "I send every out-of-town client here before a showing."</li><li>Question box: "Your Grand County coffee order?"</li></ol>'},
+{id:'w1-dec31',g:'week1',day:'Thu · Dec 31',fmt:'Carousel',title:'Last-minute Winter Park NYE guide',lbl:'THU · DEC 31 · CAROUSEL · WEEKEND GUIDE',imgs:imgs('nye',6),
+cap:P(`If your New Year's Eve plan is still "we'll figure it out," hi. This one's for you.
+
+It's all right here in town tonight. Music up at Sunspot, tubing under the lights, and a silent disco next to a sledding hill, which is exactly as funny to watch as it sounds.
+Screenshot slide 2 and send it to your group chat before somebody suggests driving somewhere.
+
+So which one are you tonight: tubing, dancing, or asleep by ten?
+
+Happy New Year, friends.
+
+Monica D. Anderson, Keller Williams Top of the Rockies`)+'<p class="k">STORIES</p><ol><li>Reshare the guide</li><li>Poll: "Out on the town" / "Asleep by 10"</li><li>Monica\'s take: "Me? Slide 7. Fire on, early night."</li><li>Thank-you to clients: "Thank you for trusting me this year" + a 2026 work photo</li></ol>'},
+{id:'w1-jan1',g:'week1',day:'Fri · Jan 1',fmt:'Carousel',title:'January in Winterpark',lbl:'FRI · JAN 1 · CAROUSEL · LOCAL GUIDE',imgs:imgs('jan',7),
+cap:P(`January up here is my answer to "but what do you do all winter?"
+Mary Jane gets a birthday weekend. The tubing hill glows. Thursdays downtown come with music and a sledding hill. And there's pizza, because there's always pizza.
+
+I put the dates and addresses in one place so you don't have to go digging. Save it for your trip, and send it to whoever's in charge of the plan. (If nobody's in charge, send it to the bossy one.)
+
+What am I missing, locals? Tell me below and I'll share it in stories.
+
+Monica D. Anderson, Keller Williams Top of the Rockies`)},
+{id:'w1-jan2',g:'week1',day:'Sat · Jan 2',fmt:'Stories',title:'Client review story sequence',imgs:imgs('story',3),story:true},
+{id:'li-dec28',g:'linkedin',day:'Mon · Dec 28',fmt:'LinkedIn',title:'Winter Park Market Update',lbl:'MON · DEC 28 · LINKEDIN ARTICLE 1',imgs:['img/li-1.webp'],sq:true,
+cap:`<p>Grand County this year, January through November 2026</p>
+<h4>Houses</h4><ul><li>Median sale price: $1,085,000, up 13.7%</li><li>Sold: 371, down 16.6%</li><li>Average time on market: 118 days</li></ul>
+<h4>Condos and townhomes</h4><ul><li>Median sale price: $610,000, down 3.2%</li><li>Sold: 280, down 8.2%</li><li>Average time on market: 137 days</li></ul>
+<h4>Why the numbers jump around?</h4>
+<p>We're a small market. Only 47 houses, condos and townhomes closed in the whole county in November.</p>
+<p>The median is just the middle sale. Sell a few more big homes one month and it shoots up. Sell a few more small condos and it drops. Nobody's home changed value overnight. So use the county numbers to see the direction. Use recent sales in your own building or on your own street to set a price.</p>
+<h4>If you're buying</h4>
+<p>The hard part is the rate. The 30-year average was 7.23% on December 10, up from 6.22% a year ago. On a $600,000 loan, that's about $400 more a month.</p>
+<p>The good part is choice. In November there were 341 houses and 307 condos and townhomes for sale in the county.</p>
+<p>Ask three things about any Winter Park condo or home for sale:</p>
+<ol><li>How long has it been listed, and has the price changed?</li><li>What did the last two similar places sell for?</li><li>Would the seller help with closing costs or a lower rate?</li></ol>
+<p>Houses have sold for an average of 96.9% of list price this year. On a $1 million home, that gap is about $31,000.</p>
+<h4>If you're selling</h4>
+<p>Here's the number I'd put on the fridge. In November, 15 condos and townhomes closed in Grand County, and 307 were for sale.</p>
+<p>You can still sell. You just need a reason for a buyer to pick yours.</p>
+<ul><li>Price from closed sales, not from what the neighbor is asking.</li><li>Put dues, parking and what the HOA covers in plain sight.</li><li>Get your photos while there's snow on the ground.</li></ul>
+<h4>Want the number for your place?</h4>
+<p>Send me the address. I'll pull the recent sales that match it and tell you what I see, even if you're not planning to sell.</p>
+<p class="src">Sources: Colorado Association of REALTORS®, November 2026 Grand County Local Market Update and statewide report. GCAR MLS Quick Look, August 2026 (houses, condos and townhomes). Freddie Mac, December 10, 2026. The payment example covers principal and interest on a 30-year loan.</p>`},
+{id:'li-dec30',g:'linkedin',day:'Wed · Dec 30',fmt:'LinkedIn',title:'Winter Park Condo',lbl:'WED · DEC 30 · LINKEDIN ARTICLE 2',imgs:['img/li-2.webp'],sq:true,
+cap:`<h4>Buying a Winter Park Condo to Rent Out? Check These 5 Things First</h4>
+<p>"What if we bought a place here and rented it out when we're not using it?"</p>
+<p>It's an easy thing to say on a chairlift. Whether it works depends on the exact condo.</p>
+<p>Here are five things to check before you make an offer.</p>
+<h4>1. Is it inside the town limits?</h4>
+<p>An address can say Winter Park and still sit outside the Town. Winter Park, Fraser, Granby and the rest of Grand County have their own short-term rental rules.</p>
+<p>Ask: Which town or county rules apply to this property?</p>
+<h4>2. Can you register it in your name?</h4>
+<p>Inside the Town of Winter Park, a short-term rental needs a registration and a business license. You also collect and send in sales tax.</p>
+<p>Register before you advertise. Don't count on using the seller's registration.</p>
+<p>Ask the Town: What do I need to register as the new owner, and when does it renew?</p>
+<h4>3. Is the fire inspection done?</h4>
+<p>The Town requires a fire and life safety inspection every year for short-term rentals. Starting in 2026, owners need the inspection certificate to renew.</p>
+<p>Ask the seller: Can I see the latest certificate?</p>
+<h4>4. What does the HOA allow?</h4>
+<p>The Town can allow short-term rentals and the HOA can still limit them. Read the documents before you get attached to the view.</p>
+<p>Ask for:</p>
+<ul><li>The rental rules, including any minimum stay</li><li>Current dues and what they cover</li><li>The reserve balance</li><li>Planned or recent special assessments</li><li>The master insurance policy</li><li>The last year of meeting minutes</li></ul>
+<p>Start with the minutes. If the roof or the hot tub is about to cost everyone money, that's a good place to find out.</p>
+<h4>5. What will you pay at closing?</h4>
+<p>The Town of Winter Park has a 1% real estate transfer tax. On a $610,000 condo, that's $6,100. Certain developments also have a separate 1.5% transfer assessment.</p>
+<p>Ask the title company: What applies here, and who pays it under this contract?</p>
+<h4>Then look at the income</h4>
+<p>Ask for the unit's real booking history, not only a projection. Take out dues, management, cleaning, taxes, insurance and repairs. Then see how it looks in a slow month like May.<br>If it only works in a perfect ski year, keep looking.</p>
+<h4>You have time to check</h4>
+<p>Grand County had 307 condos and townhomes for sale in November, almost 12 months of supply. You can do your homework and still have choices.</p>
+<p>Looking at Winter Park condos for sale? Send me the address. I'll tell you which rules to look up and which documents to ask for first.</p>
+<p class="src">Sources: Town of Winter Park. Colorado Association of REALTORS®, Grand County Local Market Update, November 2026.</p>`},
+{id:'li-jan3',g:'linkedin',day:'Sun · Jan 3',fmt:'LinkedIn',title:'Winter Park Property Owners',lbl:'SUN · JAN 3 · LINKEDIN ARTICLE 3',imgs:['img/li-3.webp'],sq:true,
+cap:`<h4>Winter Park Gondola Update: What the November Vote Means for Property Owners</h4>
+<p>Three people voted on the Winter Park gondola in November. All three said yes. That's not a typo. Only eight people were eligible, because the voting district is tiny. So is it happening? It took a real step forward. It's still a proposal, and that matters if you own here or want to buy.</p>
+<h4>What was decided on November 3</h4>
+<ul><li>A new transportation authority. The partners are the Town of Winter Park, Grand County and two metropolitan districts.</li><li>A borrowing limit. The authority can take on up to $120 million in debt. Total repayment is capped at about $424 million.</li></ul>
+<h4>What wasn't decided</h4>
+<ul><li>Final approval to build. The vote was about forming the authority and letting it borrow.</li><li>The full funding plan. The Town's project page says it's still in development. It also says no new taxes are currently being considered.</li><li>An opening date. The Town's project pages don't give one.</li></ul>
+<p>The idea is to connect downtown, Winter Park Resort and the train platform at the base.</p>
+<h4>If you own in Winter Park</h4>
+<p>Please don't add a gondola premium to your price yet. The first thing a buyer will ask is when it opens, and the Town hasn't published a date.</p>
+<p>Sell what's true today. If you can walk to dinner downtown or catch the Lift bus nearby, say so. That has value now.</p>
+<h4>If you're buying</h4>
+<p>Buy a place you'd still love if the gondola never gets built. If it does, that's a bonus.</p>
+<p>Before you make an offer near downtown or the base, ask:</p>
+<ol><li>What's planned for the land next door?</li><li>Could construction change the view, parking or noise?</li><li>Is the property in a metropolitan district, and what does that add to the taxes?</li><li>Is the seller already charging for a gondola that isn't built?</li></ol>
+<p>Start with the first one. The Town's planning department can tell you what's been submitted.</p>
+<h4>What to watch in 2027</h4>
+<ul><li>The funding plan</li><li>The final design for the downtown station</li><li>A construction schedule from the Town or the resort</li></ul>
+<p>I'll write an update when one of them changes.</p>
+<h4>Trying to decide whether to sell or hold?</h4>
+<p>Message me. We can look at what's planned near your property and what similar homes are selling for today, with no gondola math.</p>
+<p class="src">Sources: Town of Winter Park official election results, election notice and project pages. This is general information, and plans can change.</p>`},
+{id:'w2-jan4',g:'week2',day:'Mon · Jan 4',fmt:'Reel',title:'8 things that only make sense if you’re from Winter Park',lbl:'MON · JAN 4 · REEL',video:'vid/jan4-reel.mp4',poster:'img/jan4-poster.webp',
+cap:P(`8 things that only make sense if you’re a Winter Park, Colorado local:`)+`<ol><li>You talk about the Jane like she’s a person. A difficult one.</li><li>“No, the other Winter Park. The one with snow.”</li><li>You check Berthoud Pass before you check your email.</li><li>There’s a dollar of yours on the wall at Hernando’s and you will never find it.</li><li>“I’m in a meeting” means it snowed nine inches.</li><li>You own four pairs of boots. All of them are for weather.</li><li>You go to the grocery store at an hour you’d be embarrassed to say out loud.</li><li>You complain about mud season and secretly like having the town back.</li></ol>`+P(`I’ve been here 20+ years and I’m guilty of at least six. Number 7 is between me and the cashier.
+
+Send this to the friend who’s guilty of number 5. And tell me what I missed.`)},
+{id:'w2-jan4-trial',g:'week2',day:'Mon · Jan 4',fmt:'Trial reel',title:'8 things that only make sense if you’re from Winter Park',lbl:'MON · JAN 4 · TRIAL REEL',video:'vid/jan4-trial.mp4',poster:'img/jan4-trial-poster.webp',
+cap:P(`8 things that only make sense if you’re a Winter Park, Colorado local:`)+`<ol><li>You talk about the Jane like she’s a person. A difficult one.</li><li>“No, the other Winter Park. The one with snow.”</li><li>You check Berthoud Pass before you check your email.</li><li>There’s a dollar of yours on the wall at Hernando’s and you will never find it.</li><li>“I’m in a meeting” means it snowed nine inches.</li><li>You own four pairs of boots. All of them are for weather.</li><li>You go to the grocery store at an hour you’d be embarrassed to say out loud.</li><li>You complain about mud season and secretly like having the town back.</li></ol>`+P(`I’ve been here 20+ years and I’m guilty of at least six. Number 7 is between me and the cashier.
+
+Send this to the friend who’s guilty of number 5. And tell me what I missed.`)},
+{id:'w2-jan5',g:'week2',day:'Tue · Jan 5',fmt:'Carousel',title:'32 Telemark Carousel',lbl:'TUE · JAN 5 · LISTING CAROUSEL',imgs:imgs('tele',8),
+cap:P(`Come on, I'll show you around. It's a quick tour.
+
+32 Telemark Drive #102 is a ground-floor condo in downtown Winter Park. Small, but it has what matters to me on a ski weekend: a full kitchen, a bedroom that's bigger than you'd think, new windows, and a washer and dryer right in the unit. The free Lift shuttle gets you to the resort in about 10 minutes, and dinner is a short walk away. $399,000, HOA $475 a month.
+
+Comment TELEMARK and I'll send you the floor plan. Or send this to the friend you'd split ski weekends with.
+
+${sig}`)+'<p class="tags">#WinterParkColorado #NowAvailableGrandCounty #WinterParkRealEstate #SkiCondo #GrandCountyColorado</p>'},
+{id:'w2-jan5-story',g:'week2',day:'Tue · Jan 5',fmt:'Instagram story',title:'32 Telemark story',imgs:imgs('w2tele',2),story:true},
+{id:'w2-jan6',g:'week2',day:'Wed · Jan 6',fmt:'Reel',title:'POV: January in Winter Park without viral background music',lbl:'WED · JAN 6 · REEL',ph:'Reel',
+guide:`<p class="k">HOOK ON SCREEN</p><p>POV: January in Winter Park, Colorado without viral background music</p>
+<p class="k">THE ONE RULE</p><p>Film 10 seconds of every clip and stay silent the whole time. We only need 2 seconds, but we need 2 clean ones.</p>
+<p class="k">THE 7 CLIPS, IN FILMING ORDER</p><p>This is the order to film them, not the order they appear. The train comes first because it arrives once.</p>
+<h4>1. The ski train</h4><ul><li>Stand behind the platform line, phone held still at chest height, train coming toward you (don’t zoom in while taking the video)</li><li>Film from before it appears until it stops. Don’t pause.</li><li>Sound we want: the rumble, and the horn if we get it.</li></ul>
+<h4>2. Ski boots on the stairs</h4><ul><li>Film only the boots coming down four or five steps.</li><li>Sound we want: clunk, clunk, clunk.</li></ul>
+<h4>3. Walking in snow</h4><ul><li>Film the toe going in, then the heel pressing down. Do it four times.</li><li>Sound we want: one loud click.</li></ul>
+<h4>4. The chairlift, from below</h4><ul><li>Film pointing up, chairs passing overhead. Empty chairs are best.</li><li>Sound we want: the hum, and the rattle as a chair passes the tower.</li></ul>
+<h4>5. The hockey stop</h4><ul><li>Stand behind the fence or rope where skiers finish.</li><li>Film chest-level.</li><li>Sound we want: the snow spray.</li></ul>
+<h4>6. The shovel</h4><ul><li>Set the phone on the tripod, low, two feet from the blade.</li><li>Film three slow scrapes on hard ground.</li><li>Sound we want: metal on pavement.</li></ul>
+<h4>7. Falling snow</h4><ul><li>Pick a public spot with trees, away from the road.</li><li>Film 10 seconds. Don’t move your feet.</li><li>Sound we want: almost nothing. That’s the ending.</li></ul>`,
+
+cap:P(`January in Winter Park, Colorado already has a soundtrack. I just stopped talking over it.
+
+Boots on the stairs. Bindings clicking in. The train rolling through. Somebody shoveling way too early, bless them. Then it starts to snow, and the whole town goes quiet.
+
+20+ years here and that last one still gets me.
+
+If you’re thinking about moving to Winter Park, message me. I’ll tell you what January is really like, shovel and all. And if you know someone who won’t stop talking about moving here, send them this.`)},
+{id:'w2-jan7',g:'week2',day:'Thu · Jan 7',fmt:'Reel',title:'32 Telemark Drive 102: B-Roll Reel',lbl:'THU · JAN 7 · LISTING REEL',video:'vid/jan7-broll.mp4',poster:'img/jan7-poster.webp',
+cap:P(`Give it a number. I'll go first: for a ground-floor condo in downtown Winter Park with a washer and dryer and the free shuttle 10 minutes from the lifts, at $399,000, I'm saying 8.
+
+32 Telemark Drive #102: 1 bed, 1 bath, 526 sq ft, new windows, full kitchen, HOA $475 a month.
+
+Drop your rating below and I'll send you the listing.
+
+${sig}`)},
+{id:'w2-jan7-story',g:'week2',day:'Thu · Jan 7',fmt:'Instagram story',title:'Thinking about buying in Winter Park? Come in January',imgs:imgs('w2jan',1),story:true},
+{id:'w2-jan8',g:'week2',day:'Fri · Jan 8',fmt:'Carousel',title:'No JaneFest ticket? Here’s your free weekend',lbl:'FRI · JAN 8 · CAROUSEL',imgs:imgs('mary',5),
+cap:P(`Things to do in Winter Park, Colorado this weekend if you missed out on JaneFest tickets. Which is a lot of us.
+
+Good news: you don’t need one for the best parts. DJ party tonight, the Jane all day Saturday, and glow tubing Saturday night while everyone else is at the concert.
+
+If I had to pick one? The Jane in the afternoon. Always the Jane.
+
+Send this to whoever was in charge of tickets. No judgment. A little judgment.`)},
+{id:'w2-jan9-story',g:'week2',day:'Sat · Jan 9',fmt:'Stories',title:'JaneFest weekend stories',imgs:imgs('w2jf',2),story:true},
+{id:'w2-jan9-review',g:'week2',day:'Sat · Jan 9',fmt:'Stories',title:'Client review story sequence',imgs:imgs('w2rev',4),story:true},
+{id:'li2-jan5',g:'linkedin2',day:'Tue · Jan 5',fmt:'LinkedIn',title:'What $399,000 buys in downtown Winter Park',lbl:'TUE · JAN 5 · LINKEDIN',imgs:['img/li2-jan5.webp'],
+cap:P(`People ask me what $399,000 buys in Winter Park, Colorado right now. Here’s a real answer, not a brochure.
+
+This week I’m showing a ground-floor condo in downtown Winter Park. 526 square feet. One bedroom, one bath.
+
+On paper, that sounds small. In person, it makes a lot of sense for how people actually use a mountain condo.
+
+After 20+ years as a Winter Park Realtor, here’s what I’ve learned about places like this:`)+`<ul><li>The washer and dryer matter more than the square footage. Wet ski gear has to go somewhere.</li><li>Location beats size. Walk to dinner, take the free Lift shuttle to the resort, and the car stays parked all weekend.</li><li>The HOA tells you more than the price. This one is $475 a month. Always ask what it covers before you compare two condos.</li><li>Winter Park real estate isn’t one market. A downtown condo and a cabin out of town are completely different decisions, and both can be the right one.</li></ul>`+P(`So I’m curious. Up here, would you rather have small and close to everything, or more space and a drive?
+
+Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)},
+{id:'li2-jan7',g:'linkedin2',day:'Thu · Jan 7',fmt:'LinkedIn',title:'Why I tell buyers to visit in January',lbl:'THU · JAN 7 · LINKEDIN',ph:'LinkedIn post',
+cap:P(`I tell almost every buyer the same thing: come see Winter Park in January before you buy.
+
+Not July. Not wildflower week. January.
+
+Summer shows you the view. January shows you how a place actually works.
+
+Here’s what I ask my clients to notice:`)+`<ul><li>Is the parking lot plowed by 8 am, and who pays for it?</li><li>Does the walkway stay icy because it never gets sun?</li><li>How long is the drive when it’s snowing?</li><li>Can you hear the train at night? Some people love it. Some don’t.</li><li>Where does the snow go when it slides off the roof?</li></ul>`+P(`None of this shows up in listing photos. All of it shows up in your first winter.
+
+I’ve been selling Winter Park real estate for more than 20 years, and the happiest owners I know are the ones who saw the hard month first.
+
+If you own in a mountain town, what’s the one thing you wish someone had told you before you bought?
+
+Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)},
+{id:'li2-jan9',g:'linkedin2',day:'Sat · Jan 9',fmt:'LinkedIn',title:'What JaneFest weekend says about Winter Park',lbl:'SAT · JAN 9 · LINKEDIN',imgs:['img/li2-jan9.webp'],
+cap:P(`This weekend Winter Park throws a birthday party for a mountain. Mary Jane is celebrating 51 years.
+
+There’s a DJ party downtown tonight, a free day at the Mary Jane base tomorrow, and the big concert is already sold out.
+
+I bring it up here because a weekend like this teaches you a lot about Winter Park real estate. When someone tells me they want to buy here, my first question is always how they’ll use the place. Weekends like this make that question real:`)+`<ul><li>Want to be in the middle of it? Downtown puts you a walk from everything.</li><li>Want quiet after a big day? A few minutes out of town might suit you better.</li><li>Thinking about renting it when you’re away? The rules depend on whether it’s in town limits or the county, and on the HOA. Check them before you buy, not after.</li></ul>`+P(`20+ years as a Winter Park Realtor, and this town still finds ways to surprise me. I think that’s why people end up staying.
+
+Heading up for JaneFest? Tell me what you’re looking forward to most.
+
+Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)}
+];
+
+let first=true;
+const media=(p,i)=>{
+  if(p.ph) return `<div class="ph"><small>${p.ph}</small><b>${p.title}</b><small>Cover to come</small></div>`;
+  if(p.video) return `<div class="media reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="${p.title} reel"></video><span class="count">Reel</span></div>`;
+  const n=p.imgs.length;
+  const sl=p.imgs.map((s,j)=>{const eager=first&&j===0;return `<div class="slide"><img src="${s}" alt="${p.title}, slide ${j+1} of ${n}" width="800" height="${p.story?1422:p.sq?800:1000}" ${eager?'':'loading="lazy"'} decoding="async"></div>`}).join('');
+  first=false;
+  if(n<2) return `<div class="media${p.sq?' sq':''}${p.story?' story':''}"><div class="track">${sl}</div></div>`;
+  return `<div class="media${p.story?' story':''}"><div class="track" tabindex="0" aria-label="${p.title} slides">${sl}</div>
+  <span class="count">1 / ${n}</span><div class="dots">${p.imgs.map((_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</div>
+  <button class="arrow prev" aria-label="Previous slide" disabled>‹</button><button class="arrow next" aria-label="Next slide">›</button></div>`;
+};
+posts.forEach((p,i)=>{
+  const g=document.querySelector(`[data-group="${p.g}"]`);
+  g.insertAdjacentHTML('beforeend',`<article class="card${p.story?' story':''}" data-card="${p.id}"><span class="badge" hidden></span>${media(p,i)}
+  <div class="body"><p class="day">${p.day}</p><span class="tag">${p.fmt}</span><h3>${p.title}</h3>
+  ${p.guide?`<button class="cap guide" data-i="${i}">🎬 Filming guide <span>→</span></button>`:''}${p.cap?`<button class="cap" data-i="${i}">View caption <span>→</span></button>`:`<p class="note">${p.imgs?'Story sequence · swipe through the frames':'Story frames · no caption needed'}</p>`}
+  <div class="rev" data-id="${p.id}">
+    <p class="rev-h">Monica's review</p>
+    <div class="rev-btns" role="group" aria-label="Review status for ${p.title}">
+      <button class="st ok" data-v="approved" aria-pressed="false">✓ Approved</button>
+      <button class="st no" data-v="revision" aria-pressed="false">✎ Needs revision</button>
+    </div>
+    <label class="rev-l" for="r-${p.id}">Remarks</label>
+    <textarea id="r-${p.id}" rows="3" placeholder="Leave a note for this post…"></textarea>
+    <div class="rev-f"><button class="save send1">Send to Nicho</button><span class="msg" aria-live="polite"></span></div>
+  </div></div></article>`);
+});
+
+/* carousels */
+document.querySelectorAll('.media').forEach(m=>{
+  const t=m.querySelector('.track'),dots=m.querySelectorAll('.dots i'),c=m.querySelector('.count'),pv=m.querySelector('.prev'),nx=m.querySelector('.next');
+  if(!dots.length)return;
+  const n=dots.length;let cur=0,raf=0;
+  const set=()=>{raf=0;const k=Math.round(t.scrollLeft/t.clientWidth);if(k===cur)return;dots[cur].classList.remove('on');cur=Math.max(0,Math.min(n-1,k));dots[cur].classList.add('on');c.textContent=`${cur+1} / ${n}`;pv.disabled=cur===0;nx.disabled=cur===n-1};
+  t.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(set)},{passive:true});
+  const go=d=>t.scrollTo({left:(cur+d)*t.clientWidth,behavior:'smooth'});
+  pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+});
+
+/* fade in */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+/* reels: play muted only while on screen */
+const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.reel video').forEach(v=>vo.observe(v));
+
+/* modal */
+const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp=document.getElementById('m-copy');
+let last=null;
+const open=(i,g)=>{const p=posts[i];document.getElementById('m-lbl').textContent=g?(p.lbl||'')+' · FILMING GUIDE':(p.lbl||'');document.getElementById('m-title').textContent=g?'How to film: '+p.title:p.title;mb.innerHTML=g?p.guide:p.cap;mb.scrollTop=0;cp.textContent=g?'Copy guide':'Copy caption';M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('m-x').focus()};
+const close=()=>{M.classList.remove('open');M.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.cap');if(b){last=b;open(+b.dataset.i,b.classList.contains('guide'))}});
+document.getElementById('m-x').addEventListener('click',close);
+document.getElementById('m-close').addEventListener('click',close);
+M.addEventListener('click',e=>{if(e.target===M)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
+cp.addEventListener('click',async()=>{const sm=mb.querySelector('.sum');const txt=(sm?sm.textContent:mb.innerText).trim();try{await navigator.clipboard.writeText(txt);cp.textContent='Copied ✓'}catch(err){const r=document.createRange();r.selectNodeContents(mb);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected, press copy'}});
+}
+
+/* review: works for every viewer. Saved on this device first, synced to the shared store when the viewer may write there. */
+{
+const KEY='yec-review-v1';
+const revs=[...document.querySelectorAll('.rev')];
+const byId=Object.fromEntries(posts.map(p=>[p.id,p]));
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const fmt=t=>{try{return new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+let db=null,col=null,canSync=false;
+const counts=()=>{const v=revs.map(r=>state[r.dataset.id]||{});const a=v.filter(x=>x.status==='approved').length,n=v.filter(x=>x.status==='revision').length;return{a,n,left:revs.length-a-n}};
+const tally=()=>{const {a,n,left}=counts();
+  for(const el of [document.getElementById('tally'),document.getElementById('bar-t')]){if(!el)continue;el.textContent='';
+    [[a,' approved'],[n,' need revision'],[left,' left']].forEach(([num,lab],k)=>{const b=document.createElement('b');b.textContent=num;el.append(b,lab+(k<2?' · ':''))});}};
+const paint=id=>{const d=state[id]||{};const r=revs.find(x=>x.dataset.id===id);if(!r)return;
+  r.querySelectorAll('.st').forEach(b=>b.setAttribute('aria-pressed',String(d.status===b.dataset.v)));
+  const ta=r.querySelector('textarea');if(document.activeElement!==ta)ta.value=d.remark||'';
+  const badge=document.querySelector(`[data-card="${id}"] .badge`);
+  if(d.status==='approved'){badge.hidden=false;badge.className='badge';badge.textContent='✓ Approved'}
+  else if(d.status==='revision'){badge.hidden=false;badge.className='badge no';badge.textContent='Needs revision'}
+  else badge.hidden=true;
+  sync(id);};
+const msg=(id,t)=>{const r=revs.find(x=>x.dataset.id===id);if(r)r.querySelector('.msg').textContent=t};
+const timers={};
+/* Google Form that collects reviews (no sign-in). Filled in once the form exists. */
+const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSdbta3QUcVnZ5T3cBxiHlLUeUY8XlfyybTedVMmuowOJsQgrQ/formResponse',post:'entry.244216742',status:'entry.464822251',remark:'entry.2129786709'};
+const sync=id=>{const r=revs.find(x=>x.dataset.id===id);if(!r||!FORM.action)return;const p=byId[id];if(!p)return;
+  const ta=r.querySelector('textarea'),d={...(state[id]||{}),remark:ta.value};
+  };
+const sentBox=document.getElementById('sent'),sentT=document.getElementById('sent-t');let sentFrom=null;
+const showSent=(p,st)=>{sentT.textContent=`${p.day} \u00b7 ${p.title}: ${st}`;sentFrom=document.activeElement;sentBox.hidden=false;setTimeout(()=>document.getElementById('sent-x').focus(),50)};
+const hideSent=()=>{sentBox.hidden=true;if(sentFrom)sentFrom.focus()};
+document.getElementById('sent-x').addEventListener('click',hideSent);
+
+sentBox.addEventListener('click',e=>{if(e.target===sentBox)hideSent()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sentBox.hidden)hideSent()});
+const post=async(p,d)=>{const q=new URLSearchParams(formLink(p,d).split('?')[1]);
+  await fetch(FORM.action,{method:'POST',mode:'no-cors',body:q});};
+const formLink=(p,d)=>{const q=new URLSearchParams();
+  q.set(FORM.post,`The Year-End Calendar \u00b7 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);
+  q.set(FORM.status,d.status==='approved'?'Approved':d.status==='revision'?'Needs revision':'No status picked');
+  q.set(FORM.remark,(d.remark||'').trim()||'(no comment)');q.set('submit','Submit');
+  return FORM.action+'?'+q.toString()};
+const save=(id,patch,quiet)=>{
+  state[id]={...(state[id]||{}),...patch,updatedAt:new Date().toISOString()};persist();paint(id);tally();
+  if(!quiet)msg(id,'Saved on this device \u2713 Tap Send to Nicho when ready.');
+  if(canSync){clearTimeout(timers[id]);timers[id]=setTimeout(()=>{col.doc(id).set(state[id]).catch(e=>{if(e&&e.code==='invalid_argument')canSync=false})},600)}};
+revs.forEach(r=>{const id=r.dataset.id,ta=r.querySelector('textarea');
+  r.querySelectorAll('button,textarea').forEach(el=>el.disabled=false);
+  /* Approved = one tap: sends straight to Nicho's review sheet */
+  const ok=r.querySelector('.st.ok'),no=r.querySelector('.st.no');
+  ok.addEventListener('click',e=>{
+    msg(id,'Sending\u2026');
+    post(byId[id],{status:'approved',remark:ta.value}).then(()=>{
+      save(id,{status:'approved',remark:ta.value,sentAt:new Date().toISOString()},true);
+      msg(id,'Approved and sent to Nicho \u2713 '+fmt(state[id].sentAt));showSent(byId[id],'Approved');
+    }).catch(()=>msg(id,'Couldn\u2019t send. Check your connection and tap again.'));});
+  no.addEventListener('click',()=>{const cur=(state[id]||{}).status;save(id,{status:cur==='revision'?'':'revision',remark:ta.value},true);
+    if((state[id]||{}).status==='revision'){msg(id,'Write what to change, then tap Send to Nicho.');ta.focus()}else msg(id,'')});
+  ta.addEventListener('input',()=>sync(id));
+  let t;ta.addEventListener('input',()=>{msg(id,'Saving…');clearTimeout(t);t=setTimeout(()=>save(id,{remark:ta.value}),500)});
+  const a=r.querySelector('.send1');
+  a.addEventListener('click',e=>{
+    const d={...(state[id]||{}),remark:ta.value};
+    if(!d.status&&!d.remark.trim()){msg(id,'Pick Approved or Needs revision, or write a note, then tap Send.');return}
+    msg(id,'Sending\u2026');
+    post(byId[id],d).then(()=>{
+      save(id,{remark:ta.value,sentAt:new Date().toISOString()},true);
+      msg(id,'Sent to Nicho \u2713 '+fmt(state[id].sentAt));showSent(byId[id],d.status==='approved'?'Approved':d.status==='revision'?'Needs revision':'Comment sent');
+    }).catch(()=>msg(id,'Couldn\u2019t send. Check your connection and tap again.'));});
+  paint(id);if(state[id]&&state[id].sentAt)msg(id,'Sent to Nicho \u2713 '+fmt(state[id].sentAt));else if(state[id]&&state[id].updatedAt)msg(id,'Saved on this device \u2713 '+fmt(state[id].updatedAt));
+});
+tally();
+
+/* summary to send back */
+const summary=()=>{const lines=['Monica\u2019s review: The Year-End Calendar','Reviewed '+new Date().toLocaleString([],{dateStyle:'medium',timeStyle:'short'}),''];
+  const {a,n,left}=counts();lines.push(`${a} approved, ${n} need revision, ${left} not reviewed`,'');
+  const grp={approved:[],revision:[],'':[]};
+  const dt=p=>{const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day)||[];return (m[1]==='Dec'?0:100)+(+m[2]||0)};posts.filter(p=>p.id).slice().sort((x,y)=>dt(x)-dt(y)).forEach(p=>{const d=state[p.id]||{};(grp[d.status||'']).push([p,d])});
+  const sec=(h,arr)=>{if(!arr.length)return;lines.push(h);arr.forEach(([p,d])=>{lines.push(`\u2022 ${p.day} \u00b7 ${p.fmt} \u00b7 ${p.title}`);if(d.remark&&d.remark.trim())lines.push('   Remarks: '+d.remark.trim().replace(/\n+/g,' '))});lines.push('')};
+  sec('NEEDS REVISION',grp.revision);sec('APPROVED',grp.approved);sec('NOT REVIEWED YET',grp['']);
+  return lines.join('\n').trim()};
+const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp=document.getElementById('m-copy');
+document.getElementById('send').addEventListener('click',()=>{
+  const txt=summary();
+  document.getElementById('m-lbl').textContent='SEND YOUR REVIEW';
+  document.getElementById('m-title').textContent='Your review is ready to send';
+  mb.innerHTML='<p>Each post has its own <b>Send to Nicho</b> button. Or tap <b>Copy review</b>, then paste it into a reply to the email this link came in. Or tap <b>Email it</b> to open your mail app with it filled in.</p><pre class="sum"></pre><p><a class="btn ghost" id="mail" href="#">Email it</a></p>';
+  mb.querySelector('.sum').textContent=txt;
+  mb.querySelector('#mail').href='mailto:?subject='+encodeURIComponent('Review: The Year-End Calendar')+'&body='+encodeURIComponent(txt);
+  cp.textContent='Copy review';cp.dataset.mode='review';
+  M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
+
+/* optional shared sync (owner / editors signed in to Claude) */
+(async()=>{
+  for(let k=0;k<30&&!window.claude;k++)await new Promise(r=>setTimeout(r,100));
+  try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db)return;
+  try{col=db.collection('reviews');}catch(e){return}
+  col.onSnapshot(snap=>{let changed=false;
+    snap.docs.forEach(d=>{const v=d.data()||{};const mine=state[d.id];
+      if(v.updatedAt&&(!mine||!mine.updatedAt||v.updatedAt>mine.updatedAt)){state[d.id]=v;changed=true;paint(d.id);msg(d.id,'Saved ✓ '+fmt(v.updatedAt))}});
+    if(changed){persist();tally()}
+    canSync=true;
+  },()=>{canSync=false});
+})();
+}
+
+/* posts whose date has passed */
+{
+const now=new Date();now.setHours(0,0,0,0);
+const mon={Dec:11,Jan:0};
+posts.forEach(p=>{if(!p.id)return;const m=/([A-Z][a-z]{2}) (\d+)/.exec(p.day);if(!m)return;
+  const d=new Date(m[1]==='Dec'?2026:2027,mon[m[1]],+m[2]);
+  if(d<now){const c=document.querySelector(`[data-card="${p.id}"]`);if(c){c.classList.add('past');const t=document.createElement('span');t.className='pastflag';t.textContent='Date passed';c.querySelector('.day').append(' ',t)}}});
+const n=document.querySelectorAll('.card.past').length;
+const tg=document.getElementById('hidepast');
+if(!n){tg.hidden=true}else{tg.textContent=`Hide ${n} past post${n>1?'s':''}`;
+  tg.addEventListener('click',()=>{const on=document.body.classList.toggle('hide-past');tg.textContent=on?`Show ${n} past post${n>1?'s':''}`:`Hide ${n} past post${n>1?'s':''}`;tg.setAttribute('aria-pressed',String(on))})}
+}
+</script>
+</body>
+</html>
