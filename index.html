@@ -91,6 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slide{flex:0 0 100%;scroll-snap-align:start;overflow:hidden;aspect-ratio:4/5}
 .story .slide{aspect-ratio:9/16}
 .sq .slide{aspect-ratio:1/1}
+.reel iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#111}
 .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}
 .slide img{height:100%;object-fit:cover;transition:transform .5s ease}
 .count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:20px}
@@ -253,7 +254,7 @@ I put the whole month in one place so you're not digging through five websites. 
 Send this to whoever's driving up this month!
 
 ${sig}`)},
-{id:'add-dec23',g:'additional',day:'Wed · Dec 23',fmt:'Reel',title:'Early Christmas Gift Idea: 32 Telemark',lbl:'ADDITIONAL CONTENT · DEC 23 · REEL',video:'vid/dec23-reel.mp4',poster:'img/dec23-poster.webp',
+{id:'add-dec23',g:'additional',day:'Wed · Dec 23',fmt:'Reel',title:'Early Christmas Gift Idea: 32 Telemark',lbl:'ADDITIONAL CONTENT · DEC 23 · REEL',yt:'',video:'vid/dec23-reel.mp4',poster:'img/dec23-poster.webp',
 cap:`<p>Christmas gift idea under $400K: a condo in Winter Park, Colorado.<br>For the one who's impossible to shop for. Who says "I don't need anything" every single year, then spends all of January talking about ski weekends.</p>
 <p>What's in the box:</p>
 <ul><li>One big bedroom for sleeping in after a powder day</li><li>Its own washer and dryer, because wet ski socks are nobody's idea of a gift</li><li>New windows for watching the snow come down</li><li>The Foundry a block away, for dinner, a movie and bowling</li></ul>
@@ -480,6 +481,7 @@ Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)}
 let first=true;
 const media=(p,i)=>{
   if(p.ph) return `<div class="ph"><small>${p.ph}</small><b>${p.title}</b><small>Cover to come</small></div>`;
+  if(p.yt){const m=/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/.exec(p.yt);if(m)return `<div class="media reel"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1" title="${p.title} reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;}
   if(p.video) return `<div class="media reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="${p.title} reel"></video><span class="count">Reel</span></div>`;
   const n=p.imgs.length;
   const sl=p.imgs.map((s,j)=>{const eager=first&&j===0;return `<div class="slide"><img src="${s}" alt="${p.title}, slide ${j+1} of ${n}" width="800" height="${p.story?1422:p.sq?800:1000}" ${eager?'':'loading="lazy"'} decoding="async"></div>`}).join('');
