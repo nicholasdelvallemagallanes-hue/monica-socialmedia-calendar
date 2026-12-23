@@ -208,7 +208,7 @@ body.hide-past .card.past{display:none}
 .toggle{border:1px solid var(--line);background:transparent;border-radius:20px;padding:8px 14px;font-size:13px;min-height:40px;margin-top:14px}
 .sum{white-space:pre-wrap;font:14px/1.5 var(--sans);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:40vh;overflow:auto}
 </style>
-<div class="bar" role="region" aria-label="Review progress"><div class="wrap"><p id="bar-t"></p><button class="btn" id="send">Send my review</button></div></div>
+<div class="bar" role="region" aria-label="Review progress"><div class="wrap"><p id="bar-t"></p></div></div>
 <div class="sent" id="sent" role="dialog" aria-modal="true" aria-labelledby="sent-h" hidden><div class="sbox">
   <p class="sic" aria-hidden="true">✓</p><h2 id="sent-h">Review sent</h2><p id="sent-t"></p>
   <p class="snote">Nicho has your review. You can keep going.</p>
@@ -623,7 +623,7 @@ const summary=()=>{const lines=['Monica\u2019s review: The Year-End Calendar','R
   sec('NEEDS REVISION',grp.revision);sec('APPROVED',grp.approved);sec('NOT REVIEWED YET',grp['']);
   return lines.join('\n').trim()};
 const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp=document.getElementById('m-copy');
-document.getElementById('send').addEventListener('click',()=>{
+document.getElementById('send')?.addEventListener('click',()=>{
   const txt=summary();
   document.getElementById('m-lbl').textContent='SEND YOUR REVIEW';
   document.getElementById('m-title').textContent='Your review is ready to send';
