@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let's talk about your move | Monica D. Anderson, Winter Park Realtor</title>
+<meta name="description" content="Buying or selling in Winter Park and Grand County? Tell Monica D. Anderson a little about your plans.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#B40101;--ink:#111;--soft:#666;--line:#CCCCCC;--bg:#fff;--tint:#f6f4f2;
+--serif:'Playfair Display',Georgia,serif;--sans:'Poppins',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 40px}
+header{background:var(--ink);color:#fff;padding:28px 20px 24px;text-align:center}
+header .bar{width:44px;height:3px;background:var(--red);margin:0 auto 14px}
+header h1{font-family:var(--serif);font-weight:500;font-size:28px;margin:0;letter-spacing:.2px}
+header p{margin:4px 0 0;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#ccc}
+.intro{font-family:var(--serif);font-size:21px;line-height:1.35;margin:26px 0 6px}
+.sub{color:var(--soft);font-size:14px;margin:0 0 18px}
+.progress{display:flex;gap:6px;margin:18px 0 22px}
+.progress span{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.progress span.on{background:var(--red)}
+.step{display:none}.step.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 14px}
+label.q{display:block;font-weight:500;font-size:15px;margin:18px 0 8px}
+label.q small{font-weight:400;color:var(--soft)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.opt span{display:block;border:1.5px solid var(--line);border-radius:10px;padding:13px 12px;text-align:center;font-size:15px;cursor:pointer;background:#fff;transition:.15s;min-height:50px;display:flex;align-items:center;justify-content:center}
+.opt input:checked+span{border-color:var(--red);background:#fbeeee;color:var(--red);font-weight:500}
+.opt input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.big .opt span{padding:18px 12px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt span{border-radius:999px;padding:9px 14px;min-height:0}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#666 50%),linear-gradient(135deg,#666 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:10px;margin-top:26px}
+button{font:inherit;font-size:16px;font-weight:500;border:0;border-radius:10px;padding:15px 18px;cursor:pointer}
+.next{flex:1;background:var(--red);color:#fff}
+.next:disabled{opacity:.6}
+.back{background:var(--tint);color:var(--ink)}
+.err{color:var(--red);font-size:13px;margin:10px 0 0;min-height:1em}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:12.5px;color:var(--soft);line-height:1.45}
+.consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding:30px 0 10px}
+.done .check{width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px}
+.done a.call{display:inline-block;margin-top:18px;background:var(--ink);color:#fff;text-decoration:none;padding:14px 22px;border-radius:10px;font-weight:500}
+.done a.site{display:block;margin-top:14px;color:var(--red)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:11.5px;color:var(--soft);text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"></div>
+  <h1>Monica D. Anderson</h1>
+  <p>Keller Williams Top of the Rockies · Winter Park, CO</p>
+</header>
+<div class="wrap">
+  <p class="intro">Thinking about a move in Grand County? Tell me a little about your plans and I'll take it from there.</p>
+  <p class="sub">Takes about a minute. 20+ years helping people buy and sell up here.</p>
+  <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+  <form id="f" novalidate autocomplete="on">
+    <!-- Step 1 -->
+    <section class="step on" data-step="1">
+      <h2>What brings you here?</h2>
+      <div class="opts big">
+        <label class="opt"><input type="radio" name="interest" value="Buying"><span>I'm buying</span></label>
+        <label class="opt"><input type="radio" name="interest" value="Selling"><span>I'm selling</span></label>
+        <label class="opt"><input type="radio" name="interest" value="Buying and selling"><span>Both</span></label>
+        <label class="opt"><input type="radio" name="interest" value="Just exploring"><span>Just exploring</span></label>
+      </div>
+      <label class="q">When are you hoping to make a move?</label>
+      <select name="timeline">
+        <option value="">Choose one</option>
+        <option>As soon as possible (0 to 3 months)</option>
+        <option>3 to 6 months</option>
+        <option>6 to 12 months</option>
+        <option>More than a year out</option>
+        <option>Not sure yet</option>
+      </select>
+      <p class="err" id="e1"></p>
+      <div class="btns"><button type="button" class="next" data-go="2">Next</button></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" data-step="2">
+      <div id="sell">
+        <h2>About the home you're selling</h2>
+        <label class="q">Property address</label>
+        <input type="text" name="address" placeholder="Street address" autocomplete="street-address">
+        <div class="row2" style="margin-top:10px">
+          <select name="town" aria-label="Town">
+            <option value="">Town</option>
+            <option>Winter Park</option><option>Fraser</option><option>Tabernash</option><option>Granby</option><option>Grand Lake</option><option>Hot Sulphur Springs</option><option>Parshall</option><option>Other</option>
+          </select>
+          <select name="ptype" aria-label="Property type">
+            <option value="">Property type</option>
+            <option>Single-family home</option><option>Condo or townhome</option><option>Cabin</option><option>Land or lot</option><option>Commercial</option><option>Other</option>
+          </select>
+        </div>
+        <label class="q">What's prompting the sale? <small>(optional)</small></label>
+        <select name="reason">
+          <option value="">Choose one</option>
+          <option>Moving or relocating</option><option>Upsizing</option><option>Downsizing</option><option>Selling a second home</option><option>Selling an investment or rental</option><option>Just curious what it's worth</option><option>Other</option>
+        </select>
+      </div>
+
+      <div id="buy">
+        <h2 id="buyh">What you're looking for</h2>
+        <label class="q">Which areas? <small>(pick any)</small></label>
+        <div class="chips">
+          <label class="opt"><input type="checkbox" name="areas" value="Winter Park"><span>Winter Park</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Fraser"><span>Fraser</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Tabernash"><span>Tabernash</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Granby"><span>Granby</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Grand Lake"><span>Grand Lake</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Hot Sulphur Springs"><span>Hot Sulphur Springs</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Parshall"><span>Parshall</span></label>
+          <label class="opt"><input type="checkbox" name="areas" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+        <label class="q">How will you use it?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="use" value="Primary home"><span>Primary home</span></label>
+          <label class="opt"><input type="radio" name="use" value="Second home"><span>Second home</span></label>
+          <label class="opt"><input type="radio" name="use" value="Investment or rental"><span>Investment</span></label>
+          <label class="opt"><input type="radio" name="use" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+        <label class="q">Price range</label>
+        <select name="price">
+          <option value="">Choose one</option>
+          <option>Under $400K</option><option>$400K to $700K</option><option>$700K to $1M</option><option>$1M to $2M</option><option>$2M and up</option><option>Not sure yet</option>
+        </select>
+        <label class="q">Are you pre-approved for a mortgage?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="preapproved" value="Yes, pre-approved"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="preapproved" value="Working on it"><span>Working on it</span></label>
+          <label class="opt"><input type="radio" name="preapproved" value="Paying cash"><span>Paying cash</span></label>
+          <label class="opt"><input type="radio" name="preapproved" value="Not yet"><span>Not yet</span></label>
+        </div>
+        <label class="q">Must-haves <small>(optional)</small></label>
+        <input type="text" name="musthaves" placeholder="Beds, baths, garage, near the lifts, acreage...">
+      </div>
+
+      <label class="q">Are you already working with a real estate agent?</label>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="agent" value="No"><span>No</span></label>
+        <label class="opt"><input type="radio" name="agent" value="Yes"><span>Yes</span></label>
+      </div>
+      <p class="err" id="e2"></p>
+      <div class="btns"><button type="button" class="back" data-go="1">Back</button><button type="button" class="next" data-go="3">Next</button></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" data-step="3">
+      <h2>How can I reach you?</h2>
+      <label class="q">Full name</label>
+      <input type="text" name="name" autocomplete="name" placeholder="First and last name">
+      <label class="q">Email</label>
+      <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
+      <label class="q">Phone</label>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(970) 555-0123">
+      <label class="q">Best way to reach you</label>
+      <div class="opts" style="grid-template-columns:1fr 1fr 1fr">
+        <label class="opt"><input type="radio" name="reach" value="Call"><span>Call</span></label>
+        <label class="opt"><input type="radio" name="reach" value="Text"><span>Text</span></label>
+        <label class="opt"><input type="radio" name="reach" value="Email"><span>Email</span></label>
+      </div>
+      <label class="q">Anything else I should know? <small>(optional)</small></label>
+      <textarea name="notes" placeholder="Questions, dates you're in town, what you love about the area..."></textarea>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree that Monica D. Anderson of Keller Williams Top of the Rockies may contact me by phone, text or email about my real estate plans. Message and data rates may apply. I can reply STOP to opt out of texts at any time.</span></label>
+      <p class="err" id="e3"></p>
+      <div class="btns"><button type="button" class="back" data-go="2">Back</button><button type="submit" class="next" id="send">Send to Monica</button></div>
+    </section>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <div class="check">&#10003;</div>
+    <h2>Thanks, <span id="fn">friend</span>. I've got it.</h2>
+    <p class="sub">I'll be in touch soon. If it can't wait, give me a call or text.</p>
+    <a class="call" href="tel:+19705319680">Call or text (970) 531-9680</a>
+    <a class="site" href="https://monicadanderson.kw.com/">Browse homes on my website</a>
+  </section>
+
+  <footer>Monica D. Anderson · Residential &amp; Commercial Specialist<br>Keller Williams Top of the Rockies · 79050 US Highway 40, Winter Park, CO 80482<br>Each Keller Williams office is independently owned and operated. Equal Housing Opportunity.</footer>
+</div>
+
+<script>
+(function(){
+  var ACTION='https://docs.google.com/forms/d/e/1FAIpQLSdZXeLZJ9lJG-mcnotwnDwCnS6luUo4KVe9qcc6u6Es62zAoQ/formResponse';
+  var E={interest:'entry.1243549882',name:'entry.1076324813',email:'entry.2084171347',phone:'entry.1477355130',reach:'entry.162689547',timeline:'entry.315551170',agent:'entry.1074330303',address:'entry.1413039042',ptype:'entry.843658182',reason:'entry.725728542',areas:'entry.494703725',price:'entry.3611147',preapproved:'entry.1626234758',use:'entry.1356801195',musthaves:'entry.776528290',notes:'entry.1333160828',consent:'entry.1997243558',source:'entry.1216879497'};
+  var f=document.getElementById('f'),bars=document.querySelectorAll('.progress span');
+  function val(n){var els=f.elements[n];if(!els)return'';if(els.length!==undefined&&els.tagName!=='SELECT'){var out=[];for(var i=0;i<els.length;i++){if(els[i].checked)out.push(els[i].value)}return out.join(', ')}if(els.type==='checkbox')return els.checked?els.value:'';return (els.value||'').trim()}
+  function interest(){return val('interest')}
+  function sells(){var i=interest();return i==='Selling'||i==='Buying and selling'}
+  function buys(){var i=interest();return i==='Buying'||i==='Buying and selling'||i==='Just exploring'}
+  function show(n){
+    document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',s.dataset.step==n)});
+    bars.forEach(function(b,i){b.classList.toggle('on',i<n)});
+    if(n==2){document.getElementById('sell').hidden=!sells();document.getElementById('buy').hidden=!buys();
+      document.getElementById('buyh').textContent=interest()==='Buying and selling'?"And the home you're buying":"What you're looking for";}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function check(n){
+    var m='';
+    if(n==1){if(!interest())m='Pick what brings you here.';else if(!val('timeline'))m='Pick a rough timeline. "Not sure yet" is fine.';}
+    if(n==2){if(sells()&&!val('address'))m="Add the property address so I can look it up.";}
+    if(n==3){
+      if(!val('name'))m='Add your name.';
+      else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')))m='Check your email address.';
+      else if(val('phone').replace(/\D/g,'').length<10)m='Add a phone number with area code.';
+      else if(!val('consent'))m='Tick the box so I can contact you.';
+    }
+    var e=document.getElementById('e'+n);e.textContent=m;return !m;
+  }
+  f.addEventListener('click',function(ev){var b=ev.target.closest('button[data-go]');if(!b)return;var to=+b.dataset.go,cur=+b.closest('.step').dataset.step;if(to>cur&&!check(cur))return;show(to)});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();if(!check(3))return;
+    if(val('website')){done();return}
+    var p=new URLSearchParams(),q=new URLSearchParams(location.search);
+    var src=(q.get('src')||q.get('utm_source')||'direct').slice(0,40);
+    var data={interest:interest(),name:val('name'),email:val('email'),phone:val('phone'),reach:val('reach'),timeline:val('timeline'),agent:val('agent'),
+      address:sells()?[val('address'),val('town')].filter(Boolean).join(', '):'',ptype:sells()?val('ptype'):'',reason:sells()?val('reason'):'',
+      areas:buys()?val('areas'):'',price:buys()?val('price'):'',preapproved:buys()?val('preapproved'):'',use:buys()?val('use'):'',musthaves:buys()?val('musthaves'):'',
+      notes:val('notes'),consent:'Yes, agreed to phone, text and email contact ('+new Date().toISOString()+')',source:src};
+    Object.keys(E).forEach(function(k){if(data[k])p.append(E[k],data[k])});
+    var btn=document.getElementById('send');btn.disabled=true;btn.textContent='Sending...';
+    fetch(ACTION,{method:'POST',mode:'no-cors',body:p}).then(done,function(){btn.disabled=false;btn.textContent='Send to Monica';document.getElementById('e3').textContent='That didn\u2019t go through. Check your connection and try again, or call (970) 531-9680.'});
+  });
+  function done(){var n=val('name').split(' ')[0];if(n)document.getElementById('fn').textContent=n;f.hidden=true;document.querySelector('.progress').hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('.sub').hidden=true;document.getElementById('done').hidden=false;window.scrollTo({top:0})}
+})();
+</script>
+</body>
+</html>
