@@ -95,6 +95,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sq .slide{aspect-ratio:1/1}
 .reel iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#111}
 .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}
+.drv-play{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
+.drv-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drv-t{position:absolute;inset:0;display:grid;place-content:center;padding:24px;color:#fff;font-size:15px;text-align:center}
+.drv-play img+.drv-t{display:none}
+.drv-btn{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.drv-btn:after{content:"";position:absolute;left:21px;top:16px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+.drv-hint{position:absolute;left:14px;bottom:28px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:4px 10px;border-radius:20px}
+.drv-play:focus-visible{outline:3px solid var(--red,#B40101);outline-offset:-3px}
 .slide img{height:100%;object-fit:cover;transition:transform .5s ease}
 .count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 9px;border-radius:20px}
 .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none}
@@ -507,7 +515,7 @@ Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)}
 
 let first=true;
 const media=(p,i)=>{
-  if(p.drive) return `<div class="media reel"><iframe src="https://drive.google.com/file/d/${p.drive}/preview" title="${p.title} reel" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;
+  if(p.drive) return `<div class="media reel drv" data-drive="${p.drive}" data-title="${p.title}"><button type="button" class="drv-play" aria-label="Play ${p.title} reel"><img src="https://lh3.googleusercontent.com/d/${p.drive}=w720" alt="" loading="lazy" onerror="this.remove()"><span class="drv-t">${p.title}</span><span class="drv-btn" aria-hidden="true"></span><span class="drv-hint">Tap to play · sound on</span></button><span class="count">Reel</span></div>`;
   if(p.ph) return `<div class="ph"><small>${p.ph}</small><b>${p.title}</b><small>Cover to come</small></div>`;
   if(p.yt){const m=/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/.exec(p.yt);if(m)return `<div class="media reel"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1" title="${p.title} reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;}
   if(p.video) return `<div class="media reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="${p.title} reel"></video><span class="count">Reel</span></div>`;
@@ -561,6 +569,7 @@ const M=document.getElementById('modal'),mb=document.getElementById('m-body'),cp
 let last=null;
 const open=(i,g)=>{const p=posts[i];document.getElementById('m-lbl').textContent=g?(p.lbl||'')+' · FILMING GUIDE':(p.lbl||'');document.getElementById('m-title').textContent=g?'How to film: '+p.title:p.title;mb.innerHTML=g?p.guide:p.cap;mb.scrollTop=0;cp.textContent=g?'Copy guide':'Copy caption';M.classList.add('open');M.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('m-x').focus()};
 const close=()=>{M.classList.remove('open');M.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('.drv-play');if(!b)return;const m=b.closest('.drv');const f=document.createElement('iframe');f.src=`https://drive.google.com/file/d/${m.dataset.drive}/preview`;f.title=`${m.dataset.title} reel`;f.allow='autoplay; fullscreen';f.allowFullscreen=true;b.replaceWith(f)});
 document.addEventListener('click',e=>{const b=e.target.closest('.cap');if(b){last=b;open(+b.dataset.i,b.classList.contains('guide'))}});
 document.getElementById('m-x').addEventListener('click',close);
 document.getElementById('m-close').addEventListener('click',close);
