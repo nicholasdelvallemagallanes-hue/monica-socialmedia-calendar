@@ -69,7 +69,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
 </header>
 <div class="wrap">
   <p class="intro">Thinking about a move in Grand County? Tell me a little about your plans and I'll take it from there.</p>
-  <p class="sub">Takes about a minute. 20+ years helping people buy and sell up here.</p>
+  <p class="sub">Mostly taps. Takes about a minute. 20+ years helping people buy and sell up here.</p>
   <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
   <form id="f" novalidate autocomplete="on">
@@ -150,8 +150,23 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
           <label class="opt"><input type="radio" name="preapproved" value="Paying cash"><span>Paying cash</span></label>
           <label class="opt"><input type="radio" name="preapproved" value="Not yet"><span>Not yet</span></label>
         </div>
-        <label class="q">Must-haves <small>(optional)</small></label>
-        <input type="text" name="musthaves" placeholder="Beds, baths, garage, near the lifts, acreage...">
+        <label class="q">Bedrooms</label>
+        <select name="beds">
+          <option value="">Choose one</option>
+          <option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option><option>Not sure yet</option>
+        </select>
+        <label class="q">Must-haves <small>(pick any)</small></label>
+        <div class="chips">
+          <label class="opt"><input type="checkbox" name="musthaves" value="Garage"><span>Garage</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Close to the ski area"><span>Close to the ski area</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Mountain views"><span>Mountain views</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Hot tub"><span>Hot tub</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Fireplace"><span>Fireplace</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Acreage or land"><span>Acreage or land</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Short-term rental allowed"><span>Short-term rental allowed</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Move-in ready"><span>Move-in ready</span></label>
+          <label class="opt"><input type="checkbox" name="musthaves" value="Pet-friendly"><span>Pet-friendly</span></label>
+        </div>
       </div>
 
       <label class="q">Are you already working with a real estate agent?</label>
@@ -178,8 +193,6 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
         <label class="opt"><input type="radio" name="reach" value="Text"><span>Text</span></label>
         <label class="opt"><input type="radio" name="reach" value="Email"><span>Email</span></label>
       </div>
-      <label class="q">Anything else I should know? <small>(optional)</small></label>
-      <textarea name="notes" placeholder="Questions, dates you're in town, what you love about the area..."></textarea>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="consent"><input type="checkbox" name="consent" value="yes"><span>I agree that Monica D. Anderson of Keller Williams Top of the Rockies may contact me by phone, text or email about my real estate plans. Message and data rates may apply. I can reply STOP to opt out of texts at any time.</span></label>
       <p class="err" id="e3"></p>
@@ -234,8 +247,8 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
     var src=(q.get('src')||q.get('utm_source')||'direct').slice(0,40);
     var data={interest:interest(),name:val('name'),email:val('email'),phone:val('phone'),reach:val('reach'),timeline:val('timeline'),agent:val('agent'),
       address:sells()?[val('address'),val('town')].filter(Boolean).join(', '):'',ptype:sells()?val('ptype'):'',reason:sells()?val('reason'):'',
-      areas:buys()?val('areas'):'',price:buys()?val('price'):'',preapproved:buys()?val('preapproved'):'',use:buys()?val('use'):'',musthaves:buys()?val('musthaves'):'',
-      notes:val('notes'),consent:'Yes, agreed to phone, text and email contact ('+new Date().toISOString()+')',source:src};
+      areas:buys()?val('areas'):'',price:buys()?val('price'):'',preapproved:buys()?val('preapproved'):'',use:buys()?val('use'):'',musthaves:buys()?[val('beds')?'Bedrooms: '+val('beds'):'',val('musthaves')].filter(Boolean).join('; '):'',
+      consent:'Yes, agreed to phone, text and email contact ('+new Date().toISOString()+')',source:src};
     Object.keys(E).forEach(function(k){if(data[k])p.append(E[k],data[k])});
     var btn=document.getElementById('send');btn.disabled=true;btn.textContent='Sending...';
     fetch(ACTION,{method:'POST',mode:'no-cors',body:p}).then(done,function(){btn.disabled=false;btn.textContent='Send to Monica';document.getElementById('e3').textContent='That didn\u2019t go through. Check your connection and try again, or call (970) 531-9680.'});
