@@ -24,6 +24,7 @@ header p{margin:4px 0 0;font-size:12px;letter-spacing:1.6px;text-transform:upper
 .progress{display:flex;gap:6px;margin:18px 0 22px}
 .progress span{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .progress span.on{background:var(--red)}
+.progress{margin-bottom:6px}.steplab{display:flex;gap:6px;margin:0 0 22px}.steplab b{flex:1;font-weight:500;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#999}.steplab b.on{color:var(--red)}
 .step #buy h2{margin-top:6px}#sell+#buy:not([hidden]) h2{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
 .step{display:none}.step.on{display:block;animation:in .25s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -71,6 +72,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
   <p class="intro">Thinking about a move in Grand County? Tell me a little about your plans and I'll take it from there.</p>
   <p class="sub">Mostly taps. Takes about a minute. 20+ years helping people buy and sell up here.</p>
   <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+  <div class="steplab" aria-hidden="true"><b class="on">Your plans</b><b>The details</b><b>Contact</b></div>
 
   <form id="f" novalidate autocomplete="on">
     <!-- Step 1 -->
@@ -111,6 +113,13 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
             <option>Single-family home</option><option>Condo or townhome</option><option>Cabin</option><option>Land or lot</option><option>Commercial</option><option>Other</option>
           </select>
         </div>
+        <label class="q">Right now the home is</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="occ" value="Owner lives there"><span>Where I live</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Second home"><span>My second home</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Rented out"><span>Rented out</span></label>
+          <label class="opt"><input type="radio" name="occ" value="Vacant"><span>Vacant</span></label>
+        </div>
         <label class="q">What's prompting the sale? <small>(optional)</small></label>
         <select name="reason">
           <option value="">Choose one</option>
@@ -143,6 +152,11 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
           <option value="">Choose one</option>
           <option>Under $400K</option><option>$400K to $700K</option><option>$700K to $1M</option><option>$1M to $2M</option><option>$2M and up</option><option>Not sure yet</option>
         </select>
+        <label class="q">Do you need to sell a home before you buy?</label>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="sellfirst" value="Needs to sell first"><span>Yes</span></label>
+          <label class="opt"><input type="radio" name="sellfirst" value="Does not need to sell first"><span>No</span></label>
+        </div>
         <label class="q">Are you pre-approved for a mortgage?</label>
         <div class="opts">
           <label class="opt"><input type="radio" name="preapproved" value="Yes, pre-approved"><span>Yes</span></label>
@@ -154,6 +168,11 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
         <select name="beds">
           <option value="">Choose one</option>
           <option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option><option>Not sure yet</option>
+        </select>
+        <label class="q">Bathrooms</label>
+        <select name="baths">
+          <option value="">Choose one</option>
+          <option>1+</option><option>2+</option><option>3+</option><option>Not sure yet</option>
         </select>
         <label class="q">Must-haves <small>(pick any)</small></label>
         <div class="chips">
@@ -222,7 +241,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
   function buys(){var i=interest();return i==='Buying'||i==='Buying and selling'||i==='Just exploring'}
   function show(n){
     document.querySelectorAll('.step').forEach(function(s){s.classList.toggle('on',s.dataset.step==n)});
-    bars.forEach(function(b,i){b.classList.toggle('on',i<n)});
+    bars.forEach(function(b,i){b.classList.toggle('on',i<n)});document.querySelectorAll('.steplab b').forEach(function(b,i){b.classList.toggle('on',i<n)});
     if(n==2){document.getElementById('sell').hidden=!sells();document.getElementById('buy').hidden=!buys();
       document.getElementById('buyh').textContent=interest()==='Buying and selling'?"And the home you're buying":"What you're looking for";}
     window.scrollTo({top:0,behavior:'smooth'});
@@ -247,13 +266,14 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-si
     var src=(q.get('src')||q.get('utm_source')||'direct').slice(0,40);
     var data={interest:interest(),name:val('name'),email:val('email'),phone:val('phone'),reach:val('reach'),timeline:val('timeline'),agent:val('agent'),
       address:sells()?[val('address'),val('town')].filter(Boolean).join(', '):'',ptype:sells()?val('ptype'):'',reason:sells()?val('reason'):'',
-      areas:buys()?val('areas'):'',price:buys()?val('price'):'',preapproved:buys()?val('preapproved'):'',use:buys()?val('use'):'',musthaves:buys()?[val('beds')?'Bedrooms: '+val('beds'):'',val('musthaves')].filter(Boolean).join('; '):'',
+      areas:buys()?val('areas'):'',price:buys()?val('price'):'',preapproved:buys()?val('preapproved'):'',use:buys()?val('use'):'',musthaves:buys()?[val('beds')?'Bedrooms: '+val('beds'):'',val('baths')?'Bathrooms: '+val('baths'):'',val('musthaves')].filter(Boolean).join('; '):'',
+      notes:[sells()&&val('occ')?'Home is: '+val('occ'):'',buys()&&interest()!=='Buying and selling'&&val('sellfirst')?val('sellfirst'):''].filter(Boolean).join('; '),
       consent:'Yes, agreed to phone, text and email contact ('+new Date().toISOString()+')',source:src};
     Object.keys(E).forEach(function(k){if(data[k])p.append(E[k],data[k])});
     var btn=document.getElementById('send');btn.disabled=true;btn.textContent='Sending...';
     fetch(ACTION,{method:'POST',mode:'no-cors',body:p}).then(done,function(){btn.disabled=false;btn.textContent='Send to Monica';document.getElementById('e3').textContent='That didn\u2019t go through. Check your connection and try again, or call (970) 531-9680.'});
   });
-  function done(){var n=val('name').split(' ')[0];if(n)document.getElementById('fn').textContent=n;f.hidden=true;document.querySelector('.progress').hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('.sub').hidden=true;document.getElementById('done').hidden=false;window.scrollTo({top:0})}
+  function done(){var n=val('name').split(' ')[0];if(n)document.getElementById('fn').textContent=n;f.hidden=true;document.querySelector('.progress').hidden=true;document.querySelector('.steplab').hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('.sub').hidden=true;document.getElementById('done').hidden=false;window.scrollTo({top:0})}
 })();
 </script>
 </body>
