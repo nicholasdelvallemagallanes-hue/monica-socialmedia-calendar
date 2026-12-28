@@ -314,7 +314,7 @@ My 2027 marketing plan is basically you, your group chat, and that one friend wh
 20+ years of helping people find their place up here, and so many of those conversations started with "my friend told me to call you." Still my favorite kind of call.
 
 So who's your person? Send this over, or send them my way. I'll take good care of them.`)+'<p class="k">STORIES</p><ul><li>Poll: "Who in your house is secretly looking at Winter Park cabins at 11pm?" Me / My spouse / Both, and we\'re not discussing it</li></ul>'},
-{id:'w1-dec30',g:'week1',day:'Wed · Dec 30',fmt:'Reel',title:'32 Telemark Drive Listing Voiceover',lbl:'WED · DEC 30 · COLLAB REEL · LOCAL SHAREABLE',ph:'Reel',
+{id:'w1-dec30',g:'week1',drive:'1aTVX798TQN_WInIeGq0zoBOZ15-VuR4r',day:'Wed · Dec 30',fmt:'Reel',title:'32 Telemark Drive Listing Voiceover',lbl:'WED · DEC 30 · COLLAB REEL · LOCAL SHAREABLE',ph:'Reel',
 cap:P(`Now Available in Grand County, Ep. 1. Here's what's waiting for you at 32 Telemark Drive #102 in downtown Winter Park.
 
 It's a ground-floor condo, tucked away and private, with a spacious living room to settle into. There's a full kitchen, a full bath, new windows and a stackable washer and dryer right in the unit. And the bedroom is oversized and private, a quiet place to land at the end of the day. 1 bed, 1 bath, 526 sq ft. $399,000, with low HOA dues of $475 a month.
@@ -450,7 +450,7 @@ Boots on the stairs. Bindings clicking in. The train rolling through. Somebody s
 20+ years here and that last one still gets me.
 
 If you’re thinking about moving to Winter Park, message me. I’ll tell you what January is really like, shovel and all. And if you know someone who won’t stop talking about moving here, send them this.`)},
-{id:'w2-jan7',g:'week2',day:'Thu · Jan 7',fmt:'Reel',title:'32 Telemark Drive 102: B-Roll Reel',lbl:'THU · JAN 7 · LISTING REEL',video:'vid/jan7-broll.mp4',poster:'img/jan7-poster.webp',
+{id:'w2-jan7',g:'week2',drive:'1DTisX2sVQZK_zBM3U2gHgHJaVp_pFjfF',day:'Thu · Jan 7',fmt:'Reel',title:'32 Telemark Drive 102: B-Roll Reel',lbl:'THU · JAN 7 · LISTING REEL',video:'vid/jan7-broll.mp4',poster:'img/jan7-poster.webp',
 cap:P(`Give it a number. I'll go first: for a ground-floor condo in downtown Winter Park with a washer and dryer and the free shuttle 10 minutes from the lifts, at $399,000, I'm saying 8.
 
 32 Telemark Drive #102: 1 bed, 1 bath, 526 sq ft, new windows, full kitchen, HOA $475 a month.
@@ -507,6 +507,7 @@ Monica D. Anderson | Winter Park Realtor | Keller Williams Top of the Rockies`)}
 
 let first=true;
 const media=(p,i)=>{
+  if(p.drive) return `<div class="media reel"><iframe src="https://drive.google.com/file/d/${p.drive}/preview" title="${p.title} reel" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;
   if(p.ph) return `<div class="ph"><small>${p.ph}</small><b>${p.title}</b><small>Cover to come</small></div>`;
   if(p.yt){const m=/(?:youtu\.be\/|shorts\/|[?&]v=|embed\/)([\w-]{11})/.exec(p.yt);if(m)return `<div class="media reel"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&playsinline=1&modestbranding=1" title="${p.title} reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><span class="count">Reel</span></div>`;}
   if(p.video) return `<div class="media reel"><video src="${p.video}" poster="${p.poster}" muted loop playsinline controls preload="none" width="720" height="1280" aria-label="${p.title} reel"></video><span class="count">Reel</span></div>`;
